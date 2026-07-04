@@ -4,7 +4,7 @@ from enum import Enum
 from rich.table import Table
 
 from spraycharles.lib.logger import console, logger
-from spraycharles.lib.utils import discord, slack, teams, SMBStatus, SprayResult, HookSvc
+from spraycharles.lib.utils import discord, slack, SMBStatus, SprayResult, HookSvc
 
 
 class Analyzer:
@@ -210,8 +210,6 @@ class Analyzer:
                     pass
                 case HookSvc.SLACK:
                     slack(self.webhook, self.host)
-                case HookSvc.TEAMS:
-                    teams(self.webhook, self.host)
                 case HookSvc.DISCORD:
                     discord(self.webhook, self.host)
                 case _:
